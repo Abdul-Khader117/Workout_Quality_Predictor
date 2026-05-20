@@ -1,0 +1,30 @@
+Workout Session Log - 2026-03-25 13:52:47
+============================================================
+
+--- DETAILED REP LOG ---
+[2026-03-25 13:52:01] Deadlift - Rep #1 | Form Score: 100.0/100
+[2026-03-25 13:52:06] Deadlift - Rep #1 | Form Score: 75.0/100
+[2026-03-25 13:52:10] Deadlift - Rep #2 | Form Score: 75.0/100
+[2026-03-25 13:52:13] Deadlift - Rep #3 | Form Score: 75.0/100
+[2026-03-25 13:52:27] Barbell_Squat - Rep #1 | Form Score: 75.0/100
+[2026-03-25 13:52:32] Barbell_Squat - Rep #1 | Form Score: 82.4/100
+[2026-03-25 13:52:44] Barbell_Squat - Rep #1 | Form Score: 81.4/100
+
+============================================================
+--- SESSION SUMMARY ---
+
+Exercise: Deadlift
+  - Total Reps Done: 4
+  - Avg Quality (Form Score): 81.2/100
+  - Reps with Great Form (Score >= 80): 1 (25.0%)
+
+Exercise: Barbell_Squat
+  - Total Reps Done: 3
+  - Avg Quality (Form Score): 79.6/100
+  - Reps with Great Form (Score >= 80): 2 (66.7%)
+
+--- OVERALL TOTALS ---
+Total Unique Exercises Performed: 2
+Total Reps Across All Exercises: 7
+Overall Workout Quality (Average Form): 80.5/100
+Overall Accuracy: 42.9% of reps had great form (>80/100).

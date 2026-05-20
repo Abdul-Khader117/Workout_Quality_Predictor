@@ -1,0 +1,52 @@
+Workout Session Log - 2026-03-25 03:19:00
+============================================================
+
+--- DETAILED REP LOG ---
+[2026-03-25 03:17:41] Deadlift - Rep #1 | Form Score: 100.0/100
+[2026-03-25 03:17:42] Deadlift - Rep #2 | Form Score: 100.0/100
+[2026-03-25 03:17:51] Deadlift - Rep #1 | Form Score: 75.0/100
+[2026-03-25 03:17:54] Deadlift - Rep #2 | Form Score: 75.4/100
+[2026-03-25 03:17:56] Deadlift - Rep #3 | Form Score: 75.0/100
+[2026-03-25 03:17:57] Deadlift - Rep #4 | Form Score: 80.9/100
+[2026-03-25 03:17:58] Deadlift - Rep #5 | Form Score: 83.0/100
+[2026-03-25 03:17:59] Deadlift - Rep #6 | Form Score: 84.9/100
+[2026-03-25 03:18:01] Deadlift - Rep #7 | Form Score: 80.3/100
+[2026-03-25 03:18:12] Barbell_Squat - Rep #1 | Form Score: 97.6/100
+[2026-03-25 03:18:24] Barbell_Squat - Rep #1 | Form Score: 77.5/100
+[2026-03-25 03:18:26] Barbell_Squat - Rep #2 | Form Score: 78.8/100
+[2026-03-25 03:18:28] Barbell_Squat - Rep #3 | Form Score: 78.2/100
+[2026-03-25 03:18:30] Barbell_Squat - Rep #4 | Form Score: 77.9/100
+[2026-03-25 03:18:32] Barbell_Squat - Rep #5 | Form Score: 85.5/100
+[2026-03-25 03:18:34] Deadlift - Rep #1 | Form Score: 78.6/100
+[2026-03-25 03:18:36] Push_Ups - Rep #1 | Form Score: 100.0/100
+[2026-03-25 03:18:37] Push_Ups - Rep #2 | Form Score: 100.0/100
+[2026-03-25 03:18:40] Deadlift - Rep #1 | Form Score: 75.0/100
+[2026-03-25 03:18:47] Push_Ups - Rep #1 | Form Score: 100.0/100
+[2026-03-25 03:18:48] Push_Ups - Rep #2 | Form Score: 100.0/100
+[2026-03-25 03:18:50] Push_Ups - Rep #3 | Form Score: 100.0/100
+[2026-03-25 03:18:52] Push_Ups - Rep #4 | Form Score: 100.0/100
+[2026-03-25 03:18:58] Push_Ups - Rep #1 | Form Score: 100.0/100
+
+============================================================
+--- SESSION SUMMARY ---
+
+Exercise: Deadlift
+  - Total Reps Done: 11
+  - Avg Quality (Form Score): 82.6/100
+  - Reps with Great Form (Score >= 80): 6 (54.5%)
+
+Exercise: Barbell_Squat
+  - Total Reps Done: 6
+  - Avg Quality (Form Score): 82.6/100
+  - Reps with Great Form (Score >= 80): 2 (33.3%)
+
+Exercise: Push_Ups
+  - Total Reps Done: 7
+  - Avg Quality (Form Score): 100.0/100
+  - Reps with Great Form (Score >= 80): 7 (100.0%)
+
+--- OVERALL TOTALS ---
+Total Unique Exercises Performed: 3
+Total Reps Across All Exercises: 24
+Overall Workout Quality (Average Form): 87.7/100
+Overall Accuracy: 62.5% of reps had great form (>80/100).

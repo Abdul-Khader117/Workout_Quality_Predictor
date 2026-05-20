@@ -1,0 +1,210 @@
+# Exercise Classification Pipeline Configuration
+
+# Dataset Paths
+dataset:
+  root: "D:/bigProjects/gym_workout_/workout-quality-prediction/data/exercise_dataset"
+  extracted_frames: "extracted_frames"
+  pose_data: "pose_data"
+  annotations: "annotations"
+  config: "config/dataset_config.json"
+  
+  # Processed dataset output
+  processed_root: "D:/bigProjects/gym_workout_/workout-quality-prediction/data/processed"
+  class_mapping: "class_mapping.json"
+  dataset_info: "dataset_info.json"
+  splits:
+    train: "train_videos.json"
+    val: "val_videos.json"
+    test: "test_videos.json"
+
+# Model Output Paths
+model:
+  output_dir: "D:/bigProjects/gym_workout_/workout-quality-prediction/artifacts/models"
+  checkpoint_dir: "checkpoints"
+  best_model: "exercise_classifier_best.pt"
+  lightweight_model: "exercise_classifier_lightweight.pt"
+  medium_model: "exercise_classifier_medium.pt"
+  config_file: "model_config.json"
+  metrics_file: "metrics.json"
+
+# Inference Output
+inference:
+  output_dir: "D:/bigProjects/gym_workout_/workout-quality-prediction/artifacts/outputs"
+
+# Data Processing Parameters
+preprocessing:
+  temporal_window: 64  # Fixed number of frames per sequence
+  fps_target: 30  # Target FPS for temporal subsampling
+  
+  # Spatial normalization
+  normalization_method: "hip_center"  # Options: hip_center, shoulder_center, full_body
+  scale_by_body_size: true
+  reference_joints:
+    - "left_hip"
+    - "right_hip"
+  
+  # Visibility filtering
+  min_visibility_threshold: 0.5
+  interpolate_missing: true
+  
+  # Data augmentation (for training)
+  augmentation:
+    enabled: true
+    temporal_jitter: 0.1  # Random temporal shift
+    spatial_noise: 0.02  # Gaussian noise on coordinates
+    random_flip: true  # Horizontal flip
+    rotation_range: 5  # degrees
+
+# Feature Extraction
+features:
+  # Raw features
+  use_raw_coordinates: true  # x, y, z
+  use_visibility: true
+  
+  # Engineered features (for baseline model)
+  compute_angles: true
+  compute_distances: true
+  compute_velocities: true
+  compute_accelerations: false
+  
+  # Temporal smoothing
+  smooth_window: 5
+
+# Model Architectures
+models:
+  # Baseline MLP
+  baseline:
+    type: "MLP"
+    hidden_dims: [256, 128, 64]
+    dropout: 0.3
+    activation: "relu"
+  
+  # Lightweight Temporal CNN (for real-time inference)
+  lightweight_cnn:
+    type: "TemporalCNN"
+    conv_channels: [64, 128, 128]  # Smaller channels
+    kernel_sizes: [5, 5, 3]
+    pool_sizes: [2, 2, 2]
+    fc_dims: [128, 64]
+    dropout: 0.3
+    batch_norm: true
+  
+  # Medium Temporal CNN (balanced accuracy/speed)
+  medium_cnn:
+    type: "TemporalCNN"
+    conv_channels: [128, 256, 256, 512]
+    kernel_sizes: [7, 5, 5, 3]
+    pool_sizes: [2, 2, 2, 2]
+    fc_dims: [256, 128]
+    dropout: 0.4
+    batch_norm: true
+  
+  # LSTM Model
+  lstm:
+    type: "LSTM"
+    hidden_size: 256
+    num_layers: 2
+    bidirectional: true
+    dropout: 0.3
+    fc_dims: [128, 64]
+
+# Training Parameters
+training:
+  # Data split ratios
+  split_ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  split_by_participant: false  # Changed to false for single-participant training
+  
+  # Training hyperparameters
+  batch_size: 1  # Reduced for small dataset
+  epochs: 100
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  
+  # Optimizer
+  optimizer: "Adam"  # Options: Adam, SGD, AdamW
+  scheduler:
+    type: "ReduceLROnPlateau"  # Options: ReduceLROnPlateau, CosineAnnealing, StepLR
+    patience: 10
+    factor: 0.5
+    min_lr: 0.00001
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 15
+    min_delta: 0.001
+  
+  # Loss function
+  loss: "CrossEntropyLoss"  # Options: CrossEntropyLoss, FocalLoss
+  label_smoothing: 0.1
+  
+  # Checkpointing
+  save_every_n_epochs: 5
+  save_best_only: true
+  
+  # Hardware
+  device: "cuda"  # Options: cuda, cpu, auto
+  num_workers: 4
+  pin_memory: true
+  
+  # Logging
+  log_interval: 10  # Log every N batches
+  use_tensorboard: true
+  use_wandb: false
+
+# Evaluation Metrics
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "confusion_matrix"
+  per_class_metrics: true
+  save_predictions: true
+
+# Inference Parameters
+inference_params:
+  # Webcam settings
+  webcam:
+    camera_id: 0
+    display_fps: true
+    window_name: "Exercise Classification"
+    
+  # Temporal smoothing for predictions
+  smoothing:
+    enabled: true
+    method: "majority_vote"  # Options: majority_vote, exponential_moving_average
+    window_size: 15  # frames
+  
+  # Visualization
+  visualization:
+    draw_pose: true
+    draw_bbox: true
+    show_confidence: true
+    confidence_threshold: 0.5
+    font_scale: 1.0
+    thickness: 2
+  
+  # Performance
+  skip_frames: 1  # Process every Nth frame (1 = no skipping)
+  target_fps: 15  # Target FPS for real-time mode
+
+# MediaPipe Pose Settings
+mediapipe:
+  static_image_mode: false
+  model_complexity: 1  # 0, 1, or 2 (higher = more accurate but slower)
+  smooth_landmarks: true
+  enable_segmentation: false
+  smooth_segmentation: false
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/training.log"
+  console_output: true

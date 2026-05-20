@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+venv/
+env/
+.venv/
+
+# Env files
+.env
+.env.*
+
+# Claude and Agent Context
+.claude/
+CLAUDE.md
+AGENTS.md
+
+# Opencode
+.opencode.yaml
+
+# Datasets and Media
+data/
+dataset/
+*.npy
+*.pkl
+*.mp4
+*.avi
+
+# Logs and Temporary files
+tmp_uploads/
+logs/
+*.log
+.DS_Store
+
+# IDE and Build
+.vscode/
+.idea/
+.next/
+build/
+dist/
